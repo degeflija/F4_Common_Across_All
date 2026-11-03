@@ -225,6 +225,20 @@
                                             //!< uint16_t key
                                             //!< uint32_t value ( int32_t or float bits )
     c_CID_AD57_PILOT_SET        = 0x32D,    //!< uint8_t 1 offer / 2 request / 3 rejected
+    //
+    //  03.11.2026 ( Horst, Option B ) : before an aircraft type is taken over
+    //  in the two-seater, the AD57 asks the other AD57 whether the .fzt is
+    //  on its card ( Master_Slave_Lib.c, c_Sync_Version 5 ).
+    //
+    c_CID_AD57_FZT_CHECK        = 0x32F,    //!< query, DLC 8 :
+                                            //!<   uint8_t  1
+                                            //!<   uint8_t  token
+                                            //!<   uint8_t  part 0 .. 5
+                                            //!<   uint8_t  5 characters of the file name ( with .fzt )
+                                            //!< answer, DLC 3 :
+                                            //!<   uint8_t  2
+                                            //!<   uint8_t  token of the query
+                                            //!<   uint8_t  1 file found / 2 file missing
 
 
     /*
