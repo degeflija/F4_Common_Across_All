@@ -203,11 +203,15 @@
     //  do not reuse it while AD57 with the midday build are flying.
     //
     c_CID_AD57_SYNC_INFO        = 0x328,    //!< header of the sync, with every HeartBeat, DLC 8
-                                            //!< uint8_t  c_Sync_Version
-                                            //!< uint8_t  Bit 0 : owns the tone, Bit 1 : ready ( start-up done )
-                                            //!< uint8_t  tone claim ( counter )
-                                            //!< uint8_t  Flight_Phase
-                                            //!< uint32_t run time since start in s
+                                            //!< byte 0     uint8_t  c_Sync_Version
+                                            //!< byte 1     Bit 0 : owns the tone ( master ), Bit 1 : ready ( start-up done ),
+                                            //!<            Bit 2 : own micro switches, Bit 3 : own flaps poti,
+                                            //!<            Bit 4 : own LS4 fallback, Bit 5 : warning Nr 9, Bit 6 : warning Nr 10 ( stall )
+                                            //!< byte 2     uint8_t  tone claim ( counter )
+                                            //!< byte 3     uint8_t  Flight_Phase
+                                            //!< byte 4..6  run time since start in s, 24 bit ( 194 days ) - 27.11.2026, was uint32_t
+                                            //!< byte 7     warnings Nr 1 .. 8 ( bit k-1 = Nr k ) - 27.11.2026
+                                            //!< Only the OWN warnings ( g_Warning_Mask_Own ), see task_CAN_Bus_Sender.c
     c_CID_AD57_SYNC_ONE         = 0x329,    //!< one shared value, DLC 8
                                             //!< uint16_t key
                                             //!< uint8_t  Bit 0 : part of "all values once"
