@@ -685,7 +685,8 @@ uint8_t Appl_on_AD57_Read_SD_Flash_Local_BL ( void )
     uint16_t    l_result = 0;
     uint8_t     l_filename[256];
     static FIL  hex_input_file;
-    static uint8_t  s_BL_Destroyed = false;
+    //static uint8_t  s_BL_Destroyed = false;
+    COMMON static uint8_t  s_BL_Destroyed = false;    //  02.12.2026 : COMMON - task_MMI runs restricted ( MPU ), plain static -> MemManage at line 781
     uint32_t    l_bytesread = 0;
     buffer_t    buffer1;
     buffer_t    l_buffer;
